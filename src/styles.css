@@ -1,1 +1,24 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #0b1445;
+  --color-navy-900: #111c5e;
+  --color-navy-700: #1e2d86;
+  --color-gold-400: #fbc62d;
+  --color-gold-500: #f5b800;
+  --color-gold-600: #d99e00;
+  --color-surface: #f7f8fc;
+  --color-ink: #1f2430;
+  --color-muted: #667085;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+}
