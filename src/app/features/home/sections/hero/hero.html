@@ -1,11 +1,14 @@
 <section class="relative isolate overflow-hidden bg-navy-950">
-  <img
-    [ngSrc]="content.backgroundImage"
-    alt=""
-    fill
-    priority
+   <img
+    [src]="content.backgroundImage"
+    [srcset]="content.backgroundImageSet"
     sizes="100vw"
-    class="-z-20 object-cover"
+    width="1920"
+    height="1280"
+    alt=""
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 -z-20 size-full object-cover"
   />
   <div class="absolute inset-0 -z-10 bg-navy-950/85" aria-hidden="true"></div>
 

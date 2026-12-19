@@ -12,6 +12,7 @@ export interface HeroBar {
 
 export interface HeroContent {
   backgroundImage: string;
+  backgroundImageSet: string;
   titleStart: string;
   titleHighlight: string;
   description: string;

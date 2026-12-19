@@ -1,7 +1,8 @@
 import { HeroContent } from '../shared/models/hero.model';
 
 export const HERO_CONTENT: HeroContent = {
-  backgroundImage: '/images/hero.jpg',
+   backgroundImage: '/images/hero.webp',
+  backgroundImageSet: '/images/hero-mobile.webp 768w, /images/hero.webp 1920w',
   titleStart: 'Know what is happening in your school,',
   titleHighlight: 'every single day',
   description:
