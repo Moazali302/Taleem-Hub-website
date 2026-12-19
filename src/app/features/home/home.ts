@@ -3,10 +3,12 @@ import { SITE } from '../../core/config/site.config';
 import { SeoService } from '../../core/services/seo.service';
 import { Hero } from './sections/hero/hero';
 import { DailyJobs } from './sections/daily-jobs/daily-jobs';
+import { Problems } from './sections/problems/problems';
+import { Portals } from './sections/portals/portals';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero,DailyJobs],
+  imports: [Hero,DailyJobs,Problems,Portals],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
