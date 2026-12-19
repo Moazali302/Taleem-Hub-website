@@ -25,7 +25,11 @@ export class CountUp {
   private frameId = 0;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frameId));
+    inject(DestroyRef).onDestroy(() => {
+     if (this.frameId) {
+    cancelAnimationFrame(this.frameId);
+  }
+});
 
     afterNextRender(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
