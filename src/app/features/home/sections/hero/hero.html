@@ -1,0 +1,94 @@
+<section class="relative isolate overflow-hidden bg-navy-950">
+  <img
+    [ngSrc]="content.backgroundImage"
+    alt=""
+    fill
+    priority
+    sizes="100vw"
+    class="-z-20 object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-navy-950/85" aria-hidden="true"></div>
+
+  <div class="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
+    <!-- Content -->
+    <div>
+      <h1
+        class="animate-fade-up text-4xl font-extrabold leading-tight tracking-tight text-white motion-reduce:animate-none sm:text-5xl lg:text-6xl"
+      >
+        {{ content.titleStart }}
+        <span class="text-gold-500">{{ content.titleHighlight }}</span>
+      </h1>
+
+      <p
+        class="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-white/85 [animation-delay:150ms] motion-reduce:animate-none sm:text-lg"
+      >
+        {{ content.description }}
+      </p>
+
+      <div
+        class="animate-fade-up mt-8 flex flex-col gap-3 [animation-delay:300ms] motion-reduce:animate-none sm:flex-row"
+      >
+        <a routerLink="/" fragment="request-demo" class="btn btn-primary px-6 py-3">
+          {{ content.primaryCta }}
+        </a>
+        <a
+          routerLink="/"
+          fragment="request-demo"
+          class="btn border border-gold-500 px-6 py-3 text-white hover:bg-gold-500 hover:text-navy-950"
+        >
+          {{ content.secondaryCta }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Principal's morning view -->
+    <div
+      class="animate-fade-up mx-auto w-full max-w-md [animation-delay:250ms] motion-reduce:animate-none lg:max-w-none lg:justify-self-end"
+    >
+      <div class="animate-float rounded-2xl bg-white p-5 shadow-2xl motion-reduce:animate-none sm:p-6">
+        <p class="text-sm font-semibold text-navy-950 sm:text-base">{{ content.dashboardTitle }}</p>
+
+        <dl class="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+          @for (stat of content.stats; track stat.label) {
+            <div
+              class="flex flex-col rounded-xl p-3"
+              [class.bg-surface]="!stat.highlight"
+              [class.bg-gold-500/15]="stat.highlight"
+            >
+              <dd class="text-lg font-bold text-navy-950 sm:text-xl">
+                <app-count-up [value]="stat.value" />{{ stat.suffix }}
+              </dd>
+              <dt class="text-[11px] leading-tight text-muted sm:text-xs">{{ stat.label }}</dt>
+            </div>
+          }
+        </dl>
+
+        <p class="mt-5 text-xs text-muted">{{ content.chartCaption }}</p>
+
+        <div class="relative mt-3 h-40 sm:h-52">
+          <!-- Gridlines -->
+          <div class="absolute inset-0 flex flex-col justify-between" aria-hidden="true">
+            <span class="border-t border-gray-100"></span>
+            <span class="border-t border-gray-100"></span>
+            <span class="border-t border-gray-100"></span>
+            <span></span>
+          </div>
+
+          <ul class="relative flex h-full items-end gap-2 border-b border-navy-950/30 sm:gap-3" role="list">
+            @for (bar of content.bars; track bar.label; let i = $index; let isLast = $last) {
+              <li
+                class="animate-bar-grow flex-1 origin-bottom rounded-t-md motion-reduce:animate-none"
+                [class.bg-gold-500]="isLast"
+                [class.bg-navy-700]="!isLast"
+                [style.height.%]="bar.value"
+                [style.animation-delay.ms]="500 + i * 100"
+              >
+                <span class="sr-only">{{ bar.label }}: {{ bar.value }}% attendance</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
