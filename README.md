@@ -44,6 +44,15 @@ To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use th
 ng test
 ```
 
+## CI/CD
+
+GitHub Actions runs a production build on pushes and pull requests targeting
+`Development` or `main`. Vercel handles deployments through its Git
+integration: set `main` as the Vercel project's production branch; deployments
+from `Development` should be previews. To prevent a deployment before CI
+passes, enable successful GitHub checks as a Vercel deployment requirement in
+the Vercel project settings.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:
