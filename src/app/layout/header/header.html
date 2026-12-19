@@ -1,0 +1,114 @@
+<header class="sticky top-0 z-50 border-b border-gray-100 bg-white/95 backdrop-blur">
+  <div class="container-page flex h-16 items-center justify-between gap-6">
+    <a routerLink="/" class="text-xl font-extrabold text-navy-900" aria-label="TaleemHub home">
+      Taleem<span class="text-gold-500">Hub</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+      @for (item of navItems; track item.label) {
+        @if (item.children) {
+          <div class="group relative">
+            <button
+              type="button"
+              class="flex items-center gap-1 text-sm font-medium text-ink hover:text-navy-700"
+              aria-haspopup="true"
+            >
+              {{ item.label }}
+              <svg class="size-4 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <ul
+              class="invisible absolute left-0 top-full w-56 rounded-xl border border-gray-100 bg-white p-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+            >
+              @for (child of item.children; track child.label) {
+                <li>
+                  <a
+                    routerLink="/"
+                    [fragment]="child.fragment"
+                    class="block rounded-lg px-3 py-2 text-sm text-ink hover:bg-surface hover:text-navy-700"
+                  >
+                    {{ child.label }}
+                  </a>
+                </li>
+              }
+            </ul>
+          </div>
+        } @else {
+          <a
+            routerLink="/"
+            [fragment]="item.fragment"
+            class="text-sm font-medium text-ink hover:text-navy-700"
+          >
+            {{ item.label }}
+          </a>
+        }
+      }
+    </nav>
+
+    <!-- Desktop actions -->
+    <div class="hidden items-center gap-3 lg:flex">
+      <a [href]="site.portalUrl" class="btn btn-outline">Login to Portal</a>
+      <a routerLink="/" fragment="request-demo" class="btn btn-primary">Request Demo</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      type="button"
+      class="rounded-lg p-2 text-navy-900 hover:bg-surface lg:hidden"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="mobile-menu"
+      aria-label="Toggle menu"
+      (click)="toggleMenu()"
+    >
+      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        @if (isMenuOpen()) {
+          <path d="M6 6l12 12M18 6L6 18" />
+        } @else {
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        }
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (isMenuOpen()) {
+   <div id="mobile-menu" class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-gray-100 bg-white lg:hidden">
+      <nav class="container-page flex flex-col py-4" aria-label="Mobile navigation">
+        @for (item of navItems; track item.label) {
+          @if (item.children) {
+            <p class="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted">
+              {{ item.label }}
+            </p>
+            @for (child of item.children; track child.label) {
+              <a
+                routerLink="/"
+                [fragment]="child.fragment"
+                class="rounded-lg px-4 py-2.5 text-sm text-ink hover:bg-surface"
+                (click)="closeMenu()"
+              >
+                {{ child.label }}
+              </a>
+            }
+          } @else {
+            <a
+              routerLink="/"
+              [fragment]="item.fragment"
+              class="rounded-lg px-2 py-2.5 text-sm font-medium text-ink hover:bg-surface"
+              (click)="closeMenu()"
+            >
+              {{ item.label }}
+            </a>
+          }
+        }
+        <div class="mt-4 flex flex-col gap-3">
+          <a [href]="site.portalUrl" class="btn btn-outline">Login to Portal</a>
+          <a routerLink="/" fragment="request-demo" class="btn btn-primary" (click)="closeMenu()">
+            Request Demo
+          </a>
+        </div>
+      </nav>
+    </div>
+  }
+</header>

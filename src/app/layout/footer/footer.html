@@ -1,0 +1,58 @@
+<footer id="contact">
+  <section class="bg-white py-12">
+    <div class="container-page flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Talk to us</h2>
+        <p class="mt-1 text-muted">Ready to simplify your school? Start with a 1-week free trial.</p>
+      </div>
+      <a routerLink="/" fragment="request-demo" class="btn btn-primary">Request Demo</a>
+    </div>
+  </section>
+
+  <div class="bg-navy-950 text-white/80">
+    <div class="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a routerLink="/" class="text-xl font-extrabold text-white" aria-label="TaleemHub home">
+          Taleem<span class="text-gold-500">Hub</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed">
+          One platform for students, teachers, attendance, fees and results.
+        </p>
+      </div>
+
+      @for (group of groups; track group.title) {
+        <nav [attr.aria-label]="group.title">
+          <h3 class="text-sm font-semibold text-white">{{ group.title }}</h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            @for (link of group.links; track link.label) {
+              <li>
+                <a routerLink="/" [fragment]="link.fragment" class="hover:text-gold-400">
+                  {{ link.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+
+      <div>
+        <h3 class="text-sm font-semibold text-white">Get in touch</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a [href]="'mailto:' + site.email" class="hover:text-gold-400">{{ site.email }}</a></li>
+          <li><a [href]="'tel:' + site.phone" class="hover:text-gold-400">{{ site.phone }}</a></li>
+          <li>
+            <a [href]="site.whatsappUrl" target="_blank" rel="noopener noreferrer" class="hover:text-gold-400">
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <p class="container-page py-5 text-xs text-white/60">
+        © {{ currentYear }} {{ site.name }}. School management, made simple.
+      </p>
+    </div>
+  </div>
+</footer>

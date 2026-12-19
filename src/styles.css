@@ -3,13 +3,14 @@
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-navy-950: #0b1445;
-  --color-navy-900: #111c5e;
-  --color-navy-700: #1e2d86;
+  --color-navy-950: #091441;
+  --color-navy-900: #0c1a52;
+  --color-navy-700: #173070;
   --color-gold-400: #fbc62d;
-  --color-gold-500: #f5b800;
+  --color-gold-500: #f4b800;
   --color-gold-600: #d99e00;
-  --color-surface: #f7f8fc;
+  --color-surface: #f5f6fb;
+  --color-tint: #eaeef9;
   --color-ink: #1f2430;
   --color-muted: #667085;
 }
@@ -21,4 +22,23 @@
   body {
     @apply bg-white font-sans text-ink antialiased;
   }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700;
+}
+
+@utility btn-primary {
+  @apply bg-gold-500 text-navy-950 hover:bg-gold-600;
+}
+
+@utility btn-outline {
+  @apply border border-navy-950 text-navy-950 hover:bg-navy-950 hover:text-white;
 }
