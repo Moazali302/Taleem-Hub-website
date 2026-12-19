@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SITE } from '../../core/config/site.config';
 import { SeoService } from '../../core/services/seo.service';
+import { Hero } from './sections/hero/hero';
 
 @Component({
   selector: 'app-home',
+  imports: [Hero],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
