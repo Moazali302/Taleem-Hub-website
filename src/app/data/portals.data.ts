@@ -34,7 +34,7 @@ export const PORTALS: PortalItem[] = [
       'Result approval and complaints',
     ],
     image: {
-      src: '/images/portal-admin.jpg',
+      src: '/images/portal-admin.webp',
       alt: 'School administrator working on a laptop in her office',
     },
   },
@@ -50,7 +50,7 @@ export const PORTALS: PortalItem[] = [
       'Salary record and complaints',
     ],
     image: {
-      src: '/images/portal-teacher.jpg',
+      src: '/images/portal-teacher.webp',
       alt: 'Smiling teacher sitting at her desk in front of a blackboard',
     },
   },
@@ -66,7 +66,7 @@ export const PORTALS: PortalItem[] = [
       'Results and announcements',
     ],
     image: {
-      src: '/images/portal-family.jpg',
+      src: '/images/portal-family.webp',
       alt: 'Father helping his son with homework at a table',
     },
   },
