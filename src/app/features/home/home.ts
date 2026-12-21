@@ -5,10 +5,11 @@ import { Hero } from './sections/hero/hero';
 import { DailyJobs } from './sections/daily-jobs/daily-jobs';
 import { Problems } from './sections/problems/problems';
 import { Portals } from './sections/portals/portals';
-
+import { FeeOverview } from './sections/fee-overview/fee-overview';
+import { GetStarted } from './sections/get-started/get-started';
 @Component({
   selector: 'app-home',
-  imports: [Hero,DailyJobs,Problems,Portals],
+  imports: [Hero,DailyJobs,Problems,Portals,GetStarted,FeeOverview],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
