@@ -37,7 +37,7 @@
           </div>
         } @else {
           <a
-            routerLink="/"
+            [routerLink]="item.path ?? '/'"
             [fragment]="item.fragment"
             class="text-sm font-medium text-white/90 hover:text-gold-400"
           >
@@ -101,7 +101,7 @@
             }
           } @else {
             <a
-              routerLink="/"
+             [routerLink]="item.path ?? '/'"
               [fragment]="item.fragment"
               class="rounded-lg px-2 py-2.5 text-sm font-medium text-white hover:bg-white/10"
               (click)="closeMenu()"
