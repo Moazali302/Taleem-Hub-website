@@ -9,9 +9,13 @@ import { FeeOverview } from './sections/fee-overview/fee-overview';
 import { GetStarted } from './sections/get-started/get-started';
 import { BeforeAfter } from './sections/before-after/before-after';
 import { Pricing } from './sections/pricing/pricing';
+import { Documentation } from './sections/documentation/documentation';
+import { About } from './sections/about/about';
+import { Security } from './sections/security/security';
+import { Faq } from './sections/faq/faq';
 @Component({
   selector: 'app-home',
-  imports: [Hero,DailyJobs,Problems,Portals,GetStarted,FeeOverview,BeforeAfter,Pricing],
+  imports: [Hero,DailyJobs,Problems,Portals,GetStarted,FeeOverview,BeforeAfter,Pricing,Documentation,About,Security,Faq],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
