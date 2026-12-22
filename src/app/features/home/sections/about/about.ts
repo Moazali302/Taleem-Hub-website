@@ -10,4 +10,5 @@ import { Reveal } from '../../../../shared/directives/reveal';
 })
 export class About {
   protected readonly content = ABOUT;
+  protected readonly image = '/images/partner.webp';
 }

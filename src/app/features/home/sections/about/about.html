@@ -1,17 +1,41 @@
-<section id="about" class="bg-surface py-16 sm:py-24" aria-labelledby="about-title">
-  <div appReveal class="container-page grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-    <div>
-      <h2 id="about-title" class="text-3xl font-bold text-navy-950 sm:text-4xl">{{ content.title }}</h2>
-      @for (paragraph of content.paragraphs; track $index) {
-        <p class="mt-4 leading-relaxed text-muted">{{ paragraph }}</p>
-      }
-    </div>
+<section id="about" aria-labelledby="about-title">
+  <div class="bg-white py-12 sm:py-16 lg:py-24">
+    <div appReveal class="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2
+          id="about-title"
+          class="font-display text-3xl font-bold leading-tight text-navy-950 sm:text-4xl"
+        >
+          {{ content.title }}
+        </h2>
 
-    <ul class="grid grid-cols-2 gap-4 self-center" role="list">
+        @for (paragraph of content.paragraphs; track $index) {
+          <p class="mt-5 text-base leading-8 text-muted">{{ paragraph }}</p>
+        }
+      </div>
+
+      <div class="overflow-hidden rounded-3xl shadow-2xl shadow-navy-950/15">
+        <img
+          [src]="image"
+          alt="School building"
+          width="1260"
+          height="840"
+          loading="lazy"
+          class="aspect-[3/2] h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-navy-700">
+    <ul
+      class="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-10 text-center sm:py-12 lg:grid-cols-4"
+      role="list"
+    >
       @for (stat of content.stats; track stat.label) {
-        <li class="rounded-2xl bg-white p-6 text-center shadow-sm">
-          <p class="font-display text-3xl font-bold text-navy-700">{{ stat.value }}</p>
-          <p class="mt-1 text-sm text-muted">{{ stat.label }}</p>
+        <li>
+          <p class="font-display text-4xl font-bold text-amber-400 sm:text-5xl">{{ stat.value }}</p>
+          <p class="mt-2 text-sm font-medium text-white sm:text-base">{{ stat.label }}</p>
         </li>
       }
     </ul>

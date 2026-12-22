@@ -21,7 +21,7 @@ export const FEATURES: FeatureItem[] = [
     ctaLabel: 'Explore attendance',
     ctaLink: '/',
     image: {
-      src: '/images/attendence.jpg',
+      src: '/images/attendence.webp',
       alt: 'Printed school attendance sheet with ticked names and a green pen',
       chip: 'Daily attendance',
     },
@@ -41,7 +41,7 @@ export const FEATURES: FeatureItem[] = [
     ctaLabel: 'Explore fees',
     ctaLink: '/',
     image: {
-      src: '/images/finance.jpg',
+      src: '/images/finance.webp',
       alt: 'Accountant reviewing fee collection charts on a laptop',
       chip: 'Rs · Fee tracking',
     },
@@ -61,7 +61,7 @@ export const FEATURES: FeatureItem[] = [
     ctaLabel: 'Explore timetable',
     ctaLink: '/',
     image: {
-      src: '/images/teachertimes.jpg',
+      src: '/images/teachertimes.webp',
       alt: 'Teacher talking with a group of students at a classroom table',
       chip: 'Teacher portal',
     },
@@ -81,7 +81,7 @@ export const FEATURES: FeatureItem[] = [
     ctaLabel: 'Explore performance',
     ctaLink: '/',
     image: {
-      src: '/images/students.jpg',
+      src: '/images/students.webp',
       alt: 'Group of students writing together at a school desk',
       chip: 'Student progress',
     },
