@@ -13,7 +13,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Pricing', fragment: 'pricing' },
   { label: 'Documentation', fragment: 'documentation' },
   { label: 'About', fragment: 'about' },
-  { label: 'Contact', fragment: 'contact' },
+  { label: 'Contact', path: '/contact-us' },
 ];
 
 export const FOOTER_GROUPS: LinkGroup[] = [
