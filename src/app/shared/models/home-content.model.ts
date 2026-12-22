@@ -78,3 +78,11 @@ export interface ContactCard {
   note?: string;
   actions: ContactAction[];
 }
+export interface RoleGuide {
+  id: string;
+  role: string;
+  summary: string;
+  steps: StepItem[];
+  tips: string[];
+  abilities: string[];
+}

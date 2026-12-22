@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-navy-950: #091441;
   --color-navy-900: #0c1a52;
@@ -15,6 +15,9 @@
   --color-ink: #1f2430;
   --color-muted: #667085;
   --color-gold-800: #8a6212;
+  --color-gold-100: #fff4cc;
+  --color-line: #e3e8f4;
+  --color-line-strong: #d3daf0;
 
     --animate-fade-up: fade-up 0.7s ease-out both;
   --animate-bar-grow: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
