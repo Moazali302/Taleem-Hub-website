@@ -47,3 +47,21 @@ export interface FeeOverviewContent {
   schedule: FeeScheduleItem[];
   note: string;
 }
+export interface ComparisonRow {
+  task: string;
+  manual: string;
+  withApp: string;
+}
+
+export interface PricingPlan {
+  id: string;
+  name: string;
+  price: number;
+  features: string[];
+  recommended?: boolean;
+}
+
+export interface PlanComparisonRow {
+  feature: string;
+  values: string[];
+}

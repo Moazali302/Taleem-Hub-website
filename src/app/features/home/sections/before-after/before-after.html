@@ -1,0 +1,30 @@
+<section class="bg-white py-16 sm:py-24" aria-labelledby="before-after-title">
+  <div class="container-page">
+    <h2 id="before-after-title" class="text-3xl font-bold text-navy-950 sm:text-4xl">
+      {{ content.title }}
+    </h2>
+
+    <div appReveal class="mt-8 overflow-x-auto">
+      <table class="w-full min-w-[34rem] text-left text-sm sm:text-base">
+        <thead>
+          <tr class="text-navy-950">
+            <th scope="col" class="w-1/5 px-4 py-4 font-bold">{{ content.columns.task }}</th>
+            <th scope="col" class="w-2/5 px-4 py-4 font-bold">{{ content.columns.manual }}</th>
+            <th scope="col" class="w-2/5 bg-gold-500/20 px-4 py-4 font-bold">
+              {{ content.columns.withApp }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of content.rows; track row.task) {
+            <tr class="border-t border-gray-100">
+              <th scope="row" class="px-4 py-4 font-bold text-navy-950">{{ row.task }}</th>
+              <td class="px-4 py-4 text-ink">{{ row.manual }}</td>
+              <td class="px-4 py-4 text-ink">{{ row.withApp }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
