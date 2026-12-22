@@ -7,9 +7,11 @@ import { Problems } from './sections/problems/problems';
 import { Portals } from './sections/portals/portals';
 import { FeeOverview } from './sections/fee-overview/fee-overview';
 import { GetStarted } from './sections/get-started/get-started';
+import { BeforeAfter } from './sections/before-after/before-after';
+import { Pricing } from './sections/pricing/pricing';
 @Component({
   selector: 'app-home',
-  imports: [Hero,DailyJobs,Problems,Portals,GetStarted,FeeOverview],
+  imports: [Hero,DailyJobs,Problems,Portals,GetStarted,FeeOverview,BeforeAfter,Pricing],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
