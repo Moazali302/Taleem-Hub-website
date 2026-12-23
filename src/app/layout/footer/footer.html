@@ -26,7 +26,11 @@
           <ul class="mt-4 space-y-2 text-sm">
             @for (link of group.links; track link.label) {
               <li>
-                <a routerLink="/" [fragment]="link.fragment" class="hover:text-gold-400">
+                <a
+                [routerLink]="link.path ?? '/'"
+                [fragment]="link.fragment"
+                class="hover:text-gold-400"
+                >
                   {{ link.label }}
                 </a>
               </li>

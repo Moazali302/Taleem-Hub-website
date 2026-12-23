@@ -1,0 +1,33 @@
+<section class="bg-white py-16 sm:py-20" aria-labelledby="service-grid-title">
+  <div class="container-page">
+    <h2 id="service-grid-title" class="text-3xl font-bold text-navy-950 sm:text-4xl">{{ title() }}</h2>
+
+    <ul class="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(100%,15.5rem),1fr))] gap-5" role="list">
+      @for (service of services(); track service.slug) {
+        <li
+          class="flex flex-col overflow-hidden rounded-[18px] border border-line bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-navy-700/15"
+        >
+          <img
+            [src]="service.image"
+            alt=""
+            width="400"
+            height="170"
+            loading="lazy"
+            decoding="async"
+            class="h-[170px] w-full object-cover object-[50%_25%]"
+          />
+          <div class="flex flex-1 flex-col gap-2.5 p-5">
+            <h3 class="text-lg font-bold text-navy-950">{{ service.title }}</h3>
+            <p class="flex-1 text-sm leading-relaxed text-muted">{{ service.tagline }}</p>
+            <a
+              [routerLink]="['/services', service.slug]"
+              class="btn mt-2 border-2 border-gold-500 text-navy-700 hover:bg-gold-500 hover:text-navy-950"
+            >
+              Learn more<span class="sr-only"> about {{ service.title }}</span>
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,167 @@
+@let s = service();
+
+<!-- Hero -->
+<section class="bg-linear-160 from-navy-700 to-navy-950 text-white">
+  <div class="container-page grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-12">
+    <div class="flex flex-col items-start gap-4">
+      <!-- <nav aria-label="Breadcrumb">
+        <ol class="flex flex-wrap items-center gap-x-2 text-sm text-line-strong">
+          <li><a routerLink="/" class="hover:text-gold-400">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li><a routerLink="/services" class="hover:text-gold-400">Services</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page">{{ s.title }}</li>
+        </ol>
+      </nav> -->
+
+      <span
+        class="rounded-full bg-gold-100 px-3.5 py-1.5 font-display text-[.85rem] font-extrabold tracking-widest text-gold-800"
+      >
+        TALEEMHUB SERVICE
+      </span>
+      <h1 class="animate-fade-up text-4xl font-bold leading-tight motion-reduce:animate-none sm:text-5xl">
+        {{ s.title }}
+      </h1>
+      <p
+        class="animate-fade-up text-lg text-line-strong [animation-delay:150ms] motion-reduce:animate-none sm:text-xl"
+      >
+        {{ s.tagline }}
+      </p>
+      <span class="rounded-full bg-gold-500 px-4 py-1.5 font-semibold text-navy-950">{{ s.availability }}</span>
+      <a routerLink="/" fragment="request-demo" class="btn btn-primary mt-2 px-6 py-3">Request Demo</a>
+    </div>
+
+    <figure class="relative isolate mx-auto w-full max-w-xl lg:max-w-none">
+      <div class="absolute -bottom-3 -right-3 -z-10 size-[42%] rounded-[20px] bg-gold-500" aria-hidden="true"></div>
+      <img
+        [src]="s.image"
+        [alt]="s.imageAlt"
+        width="1000"
+        height="750"
+        fetchpriority="high"
+        decoding="async"
+        class="aspect-4/3 w-full rounded-[20px] object-cover"
+      />
+      <span
+        class="absolute bottom-4 left-4 animate-float rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 shadow-lg motion-reduce:animate-none"
+      >
+        {{ s.chips[0] }}
+      </span>
+      <span
+        class="absolute right-4 top-4 animate-float rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-navy-950 shadow-lg [animation-delay:-2s] motion-reduce:animate-none"
+      >
+        {{ s.chips[1] }}
+      </span>
+    </figure>
+  </div>
+</section>
+
+<!-- Overview -->
+<section class="bg-white py-16 sm:py-20">
+  <div class="container-page">
+    <div class="mx-auto max-w-[820px]">
+      <p class="text-sm font-semibold uppercase tracking-widest text-gold-800">Overview</p>
+      <h2 class="mt-2 text-3xl font-bold text-navy-950 sm:text-4xl">{{ s.tagline }}</h2>
+      @for (paragraph of s.overview; track paragraph) {
+        <p class="mt-4 text-base leading-relaxed text-muted sm:text-[1.05rem]">{{ paragraph }}</p>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Details -->
+<section class="bg-surface py-16 sm:py-20" aria-labelledby="explore-title">
+  <div class="container-page">
+    <div class="mx-auto max-w-[860px]">
+      <header class="text-center">
+        <h2 id="explore-title" class="text-3xl font-bold text-navy-950 sm:text-4xl">Explore {{ s.title }}</h2>
+        <p class="mt-2.5 text-muted">Tap a topic to open the details.</p>
+      </header>
+
+      <div class="mt-8 flex flex-col gap-3.5">
+        <app-accordion-item title="Key features" [number]="1" [open]="true">
+          @for (feature of s.features; track feature.title) {
+            <div class="flex flex-col gap-0.5 rounded-[10px] border-l-4 border-gold-500 bg-surface px-4 py-3">
+              <b class="font-display">{{ feature.title }}</b>
+              <span class="text-sm text-muted">{{ feature.description }}</span>
+            </div>
+          }
+        </app-accordion-item>
+
+        <app-accordion-item title="How it works" [number]="2">
+          <ol
+            class="relative flex flex-col gap-5 before:absolute before:bottom-[22px] before:left-[21px] before:top-[22px] before:w-0.5 before:bg-line-strong"
+            role="list"
+          >
+            @for (step of s.steps; track step.title; let i = $index) {
+              <li class="relative flex gap-4">
+                <span
+                  class="relative z-10 grid size-11 flex-none place-items-center rounded-full bg-gold-500 font-display text-lg font-extrabold text-navy-950 shadow-[0_0_0_6px_#fff]"
+                >
+                  {{ i + 1 }}
+                </span>
+                <div class="flex flex-1 flex-col gap-1 rounded-2xl bg-surface px-5 py-4">
+                  <h3 class="font-bold text-navy-950">{{ step.title }}</h3>
+                  <p class="text-sm leading-relaxed text-muted">{{ step.description }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        </app-accordion-item>
+
+        <app-accordion-item title="Benefits for your school" [number]="3">
+          @for (benefit of s.benefits; track benefit.role) {
+            <div class="flex flex-col gap-0.5 rounded-[10px] border-l-4 border-gold-500 bg-surface px-4 py-3">
+              <b class="font-display">{{ benefit.role }}</b>
+              <span class="text-sm text-muted">{{ benefit.description }}</span>
+            </div>
+          }
+        </app-accordion-item>
+
+        <app-accordion-item title="See it in action" [number]="4">
+          <div class="overflow-hidden rounded-[20px] border border-line bg-white shadow-2xl shadow-navy-700/10">
+            <div class="flex items-center gap-2 border-b border-line bg-surface px-4 py-3">
+              <i class="block size-2.5 rounded-full bg-gold-500"></i>
+              <i class="block size-2.5 rounded-full bg-navy-700"></i>
+              <i class="block size-2.5 rounded-full bg-line-strong"></i>
+              <b class="ml-2 text-[.85rem] font-semibold text-[#55617f]">{{ s.chart.title }} · sample data</b>
+            </div>
+
+            <div appInView #view="inView" class="p-5">
+              <div
+                class="flex h-[230px] items-end gap-2.5 border-b-2 border-navy-700 bg-[repeating-linear-gradient(to_top,var(--color-line)_0_1px,transparent_1px_46px)] sm:gap-3.5"
+                role="img"
+                [attr.aria-label]="chartLabel()"
+              >
+                @for (bar of bars(); track bar.label; let i = $index) {
+                  <div class="flex flex-1 flex-col items-center justify-end">
+                    <small class="text-xs font-semibold text-navy-950">{{ bar.value }}{{ s.chart.unit }}</small>
+                    <div
+                      class="w-full origin-bottom rounded-t-md bg-navy-700 transition-transform duration-1000 ease-out"
+                      [class.scale-y-0]="view.hidden()"
+                      [style.height.px]="bar.height"
+                      [style.transition-delay.ms]="i * 100"
+                    ></div>
+                  </div>
+                }
+              </div>
+              <div class="flex gap-2.5 pt-2 sm:gap-3.5" aria-hidden="true">
+                @for (bar of bars(); track bar.label) {
+                  <small class="flex-1 text-center text-xs text-muted">{{ bar.label }}</small>
+                }
+              </div>
+            </div>
+          </div>
+        </app-accordion-item>
+
+        @for (faq of s.faqs; track faq.question; let i = $index) {
+          <app-accordion-item [title]="faq.question" [number]="faqStartNumber + i">
+            <p class="leading-relaxed text-muted">{{ faq.answer }}</p>
+          </app-accordion-item>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-service-grid title="Explore more services" [exclude]="s.slug" />
