@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { ContactUs } from './features/contact-us/contact-us';
+import { serviceExistsGuard } from './core/guard/service-exists.guard';
 
 export const routes: Routes = [
   {
@@ -9,6 +9,16 @@ export const routes: Routes = [
   {
     path: 'contact-us',
     loadComponent: () => import('./features/contact-us/contact-us').then((m) => m.ContactUs),
+  },
+  {
+    path: 'services',
+    loadComponent: () => import('./features/services/services').then((m) => m.Services),
+  },
+  {
+    path: 'services/:slug',
+    canActivate: [serviceExistsGuard],
+    loadComponent: () =>
+      import('./features/services/service-detail/service-detail').then((m) => m.ServiceDetail),
   },
   { path: '**', redirectTo: '' },
 ];
