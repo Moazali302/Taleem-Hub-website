@@ -1,0 +1,35 @@
+<section class="relative isolate overflow-hidden bg-navy-950 text-white">
+  <img
+    [src]="heroImage"
+    alt=""
+    width="1000"
+    height="750"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 -z-20 size-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-linear-to-r from-navy-950/95 to-navy-700/70" aria-hidden="true"></div>
+
+  <div class="container-page py-16 sm:py-24">
+    <div class="max-w-[820px]">
+      <h1 class="animate-fade-up text-3xl font-bold motion-reduce:animate-none sm:text-5xl">
+        Services that run your school
+      </h1>
+      <p
+        class="animate-fade-up mt-4 text-base text-line-strong [animation-delay:150ms] motion-reduce:animate-none sm:text-lg"
+      >
+        Eight connected services with one login for every role. Open any service to see what it does,
+        how it works and what it gives your school.
+      </p>
+      <a
+        routerLink="/"
+        fragment="request-demo"
+        class="btn btn-primary animate-fade-up mt-7 px-6 py-3 [animation-delay:300ms] motion-reduce:animate-none"
+      >
+        Request Demo
+      </a>
+    </div>
+  </div>
+</section>
+
+<app-service-grid title="All services" />

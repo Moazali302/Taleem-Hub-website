@@ -19,7 +19,7 @@ export const FEATURES: FeatureItem[] = [
       'Monthly reports for staff and students, compiled automatically',
     ],
     ctaLabel: 'Explore attendance',
-    ctaLink: '/',
+    ctaLink: '/services/attendance',
     image: {
       src: '/images/attendence.webp',
       alt: 'Printed school attendance sheet with ticked names and a green pen',
@@ -39,7 +39,7 @@ export const FEATURES: FeatureItem[] = [
       'Due-date reminders to parents on WhatsApp (Advanced and Premium)',
     ],
     ctaLabel: 'Explore fees',
-    ctaLink: '/',
+    ctaLink: '/services/fees',
     image: {
       src: '/images/finance.webp',
       alt: 'Accountant reviewing fee collection charts on a laptop',
@@ -59,7 +59,7 @@ export const FEATURES: FeatureItem[] = [
       'Personal salary record and attendance history',
     ],
     ctaLabel: 'Explore timetable',
-    ctaLink: '/',
+    ctaLink:  '/services/timetable',
     image: {
       src: '/images/teachertimes.webp',
       alt: 'Teacher talking with a group of students at a classroom table',
@@ -79,7 +79,7 @@ export const FEATURES: FeatureItem[] = [
       'Families follow results and attendance in the student portal',
     ],
     ctaLabel: 'Explore performance',
-    ctaLink: '/',
+    ctaLink:  '/services/performance',
     image: {
       src: '/images/students.webp',
       alt: 'Group of students writing together at a school desk',

@@ -1,12 +1,10 @@
 import { LinkGroup, NavItem } from '../shared/models/nav.model';
+import { SERVICES } from './services.data';
 
 export const SERVICE_LINKS: NavItem[] = [
-  { label: 'Attendance', fragment: 'attendance' },
-  { label: 'Fees and finance', fragment: 'fees' },
-  { label: 'Teachers and teaching', fragment: 'teaching' },
-  { label: 'Student progress', fragment: 'students' },
+  { label: 'All services', path: '/services' },
+  ...SERVICES.map((service) => ({ label: service.title, path: `/services/${service.slug}` })),
 ];
-
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home' },
   { label: 'Services', children: SERVICE_LINKS },
