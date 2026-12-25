@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'TaleemHub',
-  url: 'https://taleemhub.com',
+  url: 'https://taleem-hub-website.vercel.app/',
   description:
     'TaleemHub is a school management platform for attendance, fees, exams, timetables and parent communication, built for schools in Pakistan.',
   defaultOgImage: '/images/og-default.png',
